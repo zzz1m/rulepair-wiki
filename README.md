@@ -2,9 +2,9 @@
 
 **Give Codex and Claude Code one project Wiki.** Turn conversations into source-linked Markdown. Keep the old version when a decision changes, and bring the current version into the next chat.
 
-[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Interactive setup guide](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Interactive setup guide](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
 
-![RulePair Wiki setup guide showing the build command](docs/quickstart.png)
+![RulePair Wiki setup guide showing the build command](docs/quickstart.en.png)
 
 The installer adds a local plugin to each selected client. The compiler runs your signed-in `codex exec` or `claude -p`. No model downloads, separate API key, hosted Wiki account or always-on server. **Model work can use your plan or incur charges.** Reading the generated Wiki works offline.
 
