@@ -1,6 +1,7 @@
 """Exercise the installer without network, real client profiles, or model calls."""
 
 import contextlib
+import hashlib
 import io
 import shutil
 import sys
@@ -25,6 +26,18 @@ class TestInstall(unittest.TestCase):
         self.client = s.enter_context(patch.object(install.shutil, "which"))
         self.fetch = s.enter_context(patch.object(install.urllib.request, "urlopen"))
         s.enter_context(patch.object(Path, "home", return_value=self.home))
+
+    def test_published_guide_and_readmes_match_the_installer(self):
+        guide = (ROOT / "INSTALL.md").read_text()
+        pin = hashlib.sha256((ROOT / "install.py").read_bytes()).hexdigest()
+        self.assertIn(f'expected = "{pin}"', guide)
+        self.assertRegex(guide, r"zzz1m/rulepair-wiki/[0-9a-f]{40}/install\.py")
+        compile(guide.split("<<'PY'\n")[1].split("\nPY\n")[0], "guide", "exec")
+        for name in ("README.md", "README.zh-CN.md"):
+            prompt = (ROOT / name).read_text().split("```text\n")[1].split("\n```")[0]
+            self.assertNotIn("\n", prompt)
+            self.assertIn("zzz1m/rulepair-wiki/refs/heads/main/INSTALL.md", prompt)
+        install.verify_market(ROOT)
 
     def test_single_client_or_none(self):
         self.client.side_effect = lambda h: h == "claude"

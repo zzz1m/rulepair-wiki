@@ -2,24 +2,48 @@
 
 **Give Codex and Claude Code one project Wiki.** Turn conversations into source-linked Markdown. Keep the old version when a decision changes, and bring the current version into the next chat.
 
-[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Interactive setup guide](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Manual setup tour](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+
+## Install with one message
+
+Paste this into **Codex or Claude Code** on your Mac.
+
+```text
+Use Python 3 to read https://raw.githubusercontent.com/zzz1m/rulepair-wiki/refs/heads/main/INSTALL.md and follow it to install and verify RulePair Wiki.
+```
+
+The [installer](INSTALL.md) detects both CLIs and installs the plugin for whichever ones you have. It checks the version, enabled status and installed files. Repeating the request verifies your existing setup. **Installation leaves project settings unchanged.** It imports no history and starts no background learning.
+
+Use Python 3.10+ on your PATH and a recent Codex or Claude Code CLI. Allow network and installation permissions if prompted. Start a fresh session after installation. In Codex, review RulePair Wiki’s two commands in `/hooks` if needed. Restart Claude Code or reload plugins.
+
+## Use it in chat
+
+Open your project folder and ask the agent what you need. No terminal commands required.
+
+| Goal | What to send |
+| --- | --- |
+| Check the setup | Show me the RulePair Wiki status for this project. |
+| Build the first Wiki | Use this client to turn the last 16 eligible exchanges from this project into a RulePair Wiki and open it. |
+| Keep it current | Enable automatic RulePair Wiki updates for this project. |
+| Stop | Disable RulePair Wiki for this project and keep my existing notes. |
+
+Building or updating a Wiki sends selected excerpts to the signed-in client's model provider and **can consume quota or incur charges**. No model download or separate API key is needed. The generated Wiki works offline.
 
 ![RulePair Wiki setup guide showing the build command](docs/quickstart.en.png)
 
-The installer adds a local plugin to each selected client. The compiler runs your signed-in `codex exec` or `claude -p`. No model downloads, separate API key, hosted Wiki account or always-on server. **Model work can use your plan or incur charges.** Reading the generated Wiki works offline.
+<details>
+<summary><strong>Manual installation and CLI reference</strong></summary>
 
-## Try it
-
-Use a Mac with Python 3.10+ (3.14+ for compressed histories) and a recent, signed-in client. Tested on macOS with Codex CLI 0.179.0 and Claude Code 2.1.316. The reader currently uses Chinese labels. Article text follows the conversation language.
+Tested on macOS with Codex CLI 0.179.0 and Claude Code 2.1.316. Use Python 3.14+ for compressed histories. The reader currently uses Chinese labels. Article text follows the conversation language.
 
 ```sh
 git clone https://github.com/zzz1m/rulepair-wiki.git
 cd rulepair-wiki
-./wiki install both
+./wiki install
 ./wiki check ~/my-project
 ```
 
-Replace `~/my-project` with the exact folder where you run your clients. Use `./wiki install codex` or `./wiki install claude` for one client. Keep this checkout in place. Open a fresh session and review the plugin's two commands in Codex `/hooks`. Review changes again after updates. Restart Claude Code or reload its plugins. [Codex hooks](https://learn.chatgpt.com/docs/hooks) · [Claude Code hooks](https://code.claude.com/docs/en/hooks)
+Replace `~/my-project` with the exact folder where you run your clients. The current checkout detects both clients with `./wiki install`. To select one explicitly, use `./wiki install codex` or `./wiki install claude`. The original v0.1.0 ZIP defaults to `both`. Keep this checkout in place. Open a fresh session and review the plugin's two commands in Codex `/hooks`. Review changes again after updates. Restart Claude Code or reload its plugins. [Codex hooks](https://learn.chatgpt.com/docs/hooks) · [Claude Code hooks](https://code.claude.com/docs/en/hooks)
 
 `check` counts eligible pairs locally. To compile the last 16 eligible pairs from **both** histories with Codex, run the following only if those excerpts may be processed by that client.
 
@@ -47,6 +71,8 @@ For manual updates use `./wiki enable ~/my-project` without `--auto`, then `./wi
 | Regroup headings using a chosen client | `./wiki organize ~/my-project --agent codex` |
 | Rebuild the reader without inference | `./wiki render ~/my-project` |
 
+</details>
+
 ## What makes it a Wiki?
 
 1. The editor selects exact excerpts from completed turns. A user decision and an assistant's report have different authority. Every accepted excerpt must match its speaker's text.
@@ -61,4 +87,4 @@ A first release smoke test replayed real project turns through both installed CL
 - Up to eight turns per extraction request. A possible revision can require a second comparison. Organizing headings uses another call and may recheck pending edits. Recall uses local word matching. It can miss paraphrases, and models can miss or misclassify changes. Always check the original for important decisions.
 - Every atomic batch is saved before continuing. If processing fails, check the client's login, quota and supported flags. Rerun the same import, or use `sync` for a queued turn. Check `status` before relying on a new note.
 - Tested with local CLI plugins. No official marketplace listing, hosted service, dsh integration or continuous monitoring of files. Other machines and folders have separate stores.
-- Run `python3 -IB tests/test_wiki.py` for offline regression tests. Contributions should use public or generated fixtures. Please keep personal histories out of issues and patches.
+- Run `python3 -IB tests/test_wiki.py` and `python3 -IB tests/test_install.py` for offline regression tests. Contributions should use public or generated fixtures. Please keep personal histories out of issues and patches.

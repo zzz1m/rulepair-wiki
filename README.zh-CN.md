@@ -2,22 +2,48 @@
 
 **在 Codex 里纠正一次，让 Claude Code 也能查到最新决定。** 两个客户端共用一份可搜索的项目 Wiki。文章附原话、时间和版本，能查到某个要求后来是怎么改的。
 
-[English](README.md) · [下载初版](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [交互式使用导览](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour.html) · [隐私与数据](PRIVACY.md)
+[English](README.md) · [下载初版](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [手动安装导览](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour.html) · [隐私与数据](PRIVACY.md)
+
+## 发一句话给 Agent 安装
+
+在 Mac 上打开 **Codex 或 Claude Code**，复制下面这句话发给它。
+
+```text
+请用 Python 3 读取 https://raw.githubusercontent.com/zzz1m/rulepair-wiki/refs/heads/main/INSTALL.md 并按说明安装验证 RulePair Wiki。
+```
+
+[安装器](INSTALL.md) 会检测本机可用的客户端。只有一个就装一个，两个都有就一起装。装完会核对版本、启用状态和插件文件。重复发送会复查已有安装。**安装不会导入历史，也不会自动开启项目学习。**
+
+需要终端能找到 Python 3.10 以上版本和至少一个客户端的命令行工具。按客户端提示授权联网和安装。装好后新开会话，在 Codex 的 `/hooks` 中按需审核 RulePair Wiki 的两条命令。Claude Code 重开会话或重新加载插件即可。
+
+## 接着在项目里说
+
+在项目根目录打开客户端，按需要选择一句发给它。
+
+| 你想做什么 | 发给 Agent 的话 |
+| --- | --- |
+| 查看状态 | 帮我查看当前项目的 RulePair Wiki 状态。 |
+| 生成第一份 Wiki | 用当前客户端把这个项目最近 16 轮可用对话整理成 RulePair Wiki，生成后打开。 |
+| 持续学习 | 给当前项目开启 RulePair Wiki 自动更新。 |
+| 暂停 | 关闭当前项目的 RulePair Wiki，保留已有笔记。 |
+
+生成和更新 Wiki 时，筛选后的对话片段会交给已登录客户端的模型服务处理，**会消耗额度，可能计费**。无需额外下载模型或配置 API Key，生成后可离线阅读。
 
 ![安装和生成 Wiki 的步骤](docs/quickstart.png)
 
-## 先用自己的项目试一次
+<details>
+<summary><strong>手动安装和命令行用法</strong></summary>
 
-需要 macOS、Python 3.10 以上和已登录的客户端。读取压缩历史建议 Python 3.14 以上。实测 Codex CLI 0.179.0、Claude Code 2.1.316。使用已有客户端，无需下载模型或另配 API Key。整理会消耗所选客户端的额度，可能计费。
+实测 macOS、Codex CLI 0.179.0 和 Claude Code 2.1.316。读取压缩历史建议使用 Python 3.14 以上版本。
 
 ```sh
 git clone https://github.com/zzz1m/rulepair-wiki.git
 cd rulepair-wiki
-./wiki install both
+./wiki install
 ./wiki check ~/my-project
 ```
 
-把 `~/my-project` 换成你平时启动客户端的项目根目录。只用一个客户端时将 `both` 换成 `codex` 或 `claude`。安装命令通过客户端注册这个本地仓库并安装插件，请保留源码目录。
+把 `~/my-project` 换成你平时启动客户端的项目根目录。当前源码中的 `./wiki install` 会自动检测客户端。想指定一个客户端时，运行 `./wiki install codex` 或 `./wiki install claude`。原始 v0.1.0 压缩包默认安装两端。安装命令通过客户端注册这个本地仓库并安装插件，请保留源码目录。
 
 在 Codex 新会话的 [`/hooks`](https://learn.chatgpt.com/docs/hooks) 核对 RulePair Wiki 的 `UserPromptSubmit` 和 `Stop` 命令。更新插件后如有提示请重新审核。Claude Code 重开会话或重新加载插件即可。首次只检查数量，不会调用模型。
 
@@ -48,6 +74,8 @@ cd rulepair-wiki
 | 仅从已有数据重建网页和 Markdown | `./wiki render ~/my-project` |
 | 停止采集与召回，保留已有文件 | `./wiki disable ~/my-project` |
 
+</details>
+
 ## 如何判断它是否工作
 
 1. 打开同一根目录的两个新会话。第一次对话结束后等 `status` 中的 `queue` 归零，并确认 `lastError` 为空。
@@ -62,6 +90,6 @@ cd rulepair-wiki
 - 只要出现疑似替换，可能增加一次模型请求。整理栏目也会增加调用。客户端模型、配额和登录行为受各自非交互模式影响。不会后台常驻运行。
 - 模型或网络失败后重跑相同的导入会复用成功批次。实时失败可用 `sync` 重试。生成文件会被覆盖，请勿直接把修改写入生成文件。
 - 资料保存在 `~/.rulepair-wiki/`，可读 HTML、Markdown、`catalog.json` 和 `llms.txt` 都含私人信息。请勿直接发布。项目目录和客户端所在机器必须相同。
-- 这个版本只提供 Codex 与 Claude Code 本地插件。可运行 `python3 -IB tests/test_wiki.py` 进行离线检查。
+- 这个版本只提供 Codex 与 Claude Code 本地插件。可运行 `python3 -IB tests/test_wiki.py` 和 `python3 -IB tests/test_install.py` 进行离线检查。
 
 代码以 [MIT](LICENSE) 许可发布。
