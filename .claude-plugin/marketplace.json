@@ -1,0 +1,17 @@
+{
+  "name": "rulepair",
+  "owner": {
+    "name": "zzz1m"
+  },
+  "plugins": [
+    {
+      "name": "rulepair-wiki",
+      "source": "./plugins/rulepair-wiki",
+      "description": "Turn Codex and Claude Code conversations into a shared local project Wiki with sources and revision history.",
+      "version": "0.1.0"
+    }
+  ],
+  "metadata": {
+    "description": "Share a private project Wiki across coding clients."
+  }
+}

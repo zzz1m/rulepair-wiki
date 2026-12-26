@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -IB \"${PLUGIN_ROOT}/hook.py\" codex",
+            "timeout": 6
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -IB \"${PLUGIN_ROOT}/hook.py\" codex",
+            "timeout": 6
+          }
+        ]
+      }
+    ]
+  }
+}

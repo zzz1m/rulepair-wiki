@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-__NONCE__'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>__PROJECT__ · 项目 Wiki</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<div class="layout">
+<aside class="spine" id="spine">
+ <a class="brand" href="#home">
+ <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#12665c"/><path d="M8 10l9 4v15l-9-4V10zm13 5 9-5v15l-9 4V15Z" fill="#d2ebe0"/><path d="m17 10 8-4v5l-8 4z" fill="#f5be70"/></svg>
+ <span><b>__PROJECT__</b><small>项目 Wiki</small></span></a>
+ <button id="openSearch" class="find" aria-label="搜索知识库"><svg width="17" height="17" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9.5" cy="9.5" r="6.4"/><path d="m14.5 14.5 5 5"/></svg>搜索知识库<kbd>⌘ K</kbd></button>
+ <nav id="chapters" aria-label="阅读目录"></nav>
+ <div class="local"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg>本地文件<span>RulePair</span></div>
+</aside>
+<button id="backdrop" aria-label="合上目录" hidden></button>
+<div class="reader">
+ <header><button class="menu" id="menu" aria-label="目录"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+ <div id="path"></div><div class="tools"><button id="mobileFind" aria-label="搜索">搜索</button><button id="print"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>打印</button><a href="wiki/index.md" id="markdown">Markdown ↗</a></div></header>
+ <div class="bodyarea"><main id="content" tabindex="-1"></main><aside id="margin"></aside></div>
+</div>
+</div>
+<dialog id="finder" aria-labelledby="searchTitle">
+ <div class="searchrow"><h2 id="searchTitle" class="hidden">搜索知识库</h2><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="9.5" cy="9.5" r="6.4"/><path d="m14.5 14.5 5 5"/></svg><input id="query" type="search" aria-label="搜索知识库" autocomplete="off" placeholder="搜索主题、原话或编号 S0001"><button data-close>关闭</button></div>
+ <div class="hits" id="hits"></div>
+</dialog>
+<dialog id="source" aria-label="查阅证据"><div class="shead"><b>对话出处</b><button data-close>关闭　×</button></div><div id="proof"></div></dialog>
+<script type="application/json" nonce="__NONCE__" id="book">__BOOK__</script>
+<script nonce="__NONCE__">(()=>{
+__LOGIC__
+})();</script>
+</body></html>

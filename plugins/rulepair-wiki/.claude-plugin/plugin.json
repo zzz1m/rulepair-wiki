@@ -1,0 +1,10 @@
+{
+  "name": "rulepair-wiki",
+  "version": "0.1.0",
+  "description": "Turn Codex and Claude Code conversations into a shared local project Wiki with sources and revision history.",
+  "author": {
+    "name": "zzz1m"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/zzz1m/rulepair-wiki"
+}

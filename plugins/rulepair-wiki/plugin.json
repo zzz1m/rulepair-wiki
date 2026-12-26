@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rulepair-wiki",
+  "version": "0.1.0",
+  "description": "Turn Codex and Claude Code conversations into a shared local project Wiki with sources and revision history.",
+  "author": {
+    "name": "zzz1m"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/zzz1m/rulepair-wiki",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex.json",
+      "interface": {
+        "displayName": "RulePair Wiki",
+        "shortDescription": "Shared Wiki for coding agents",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}
