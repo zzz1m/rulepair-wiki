@@ -1,38 +1,40 @@
-# Install RulePair Wiki with a coding agent
+# RulePair Wiki project setup
 
-When the user asks to install RulePair Wiki, perform the steps below on their machine. Reply in their language. This guide covers installation and verification only.
+The standard install for a project installs the available plugins, creates the first private Wiki and configures automatic learning. Apply this workflow only to an installation request. For a request limited to plugins, see the last section.
 
-## Scope
+## For the agent doing the installation
 
-- Use the available Codex and Claude Code CLIs on macOS with Python 3.10+. A single client is enough. If the user names just one target, append `"codex"` or `"claude"` after `"--release"` in the argument list. Respect normal permission prompts.
-- Use the current account. Keep the project untouched. Do not install prerequisites, request credentials, edit client config by hand, approve hooks, or change existing trust settings.
-- Do not read chat history, run a model, import a project, or enable capture as part of installation.
+1. Keep the user's **original working directory** as the project. Use the exact folder where they use the client. If they specify a different project, use that path. Avoid home, a parent containing multiple repositories, the RulePair source tree and temporary download folders.
+2. Tell the user what setup includes. The initial import can send up to eight filtered exchanges from the current client for this directory to its model provider. Automatic learning can use plan quota after future exchanges. Honor client permissions and any narrower scope the user gives.
+3. Use an existing checkout of this repository or get the main branch in a temporary directory outside the project. The entry point is `sh /path/to/rulepair-wiki/setup.sh "$project" --agent codex` in Codex or `sh /path/to/rulepair-wiki/setup.sh "$project" --agent claude` in Claude Code. Use `--only codex` or `--only claude` if the user requests one client. Setup selects the runtime, registers a verified persistent copy and prints a JSON report. No need to keep the temporary checkout. No package manager or model download is involved.
+4. Check the exit code, report and local page. Return a clickable link to `wiki`, project, verified clients, number of imported turns and automatic learning status. A nonzero exit can mean partial success. A local overview with zero conversational notes is a valid start. Do not invent history or describe a failed import as successful.
+5. Remind the user to open a new session. In Codex they may need to review the two RulePair Wiki commands in `/hooks`. Restart Claude Code or reload plugins. Never modify hook trust or client permissions. Enabled settings do not prove that the next hook has run.
 
-## Install and verify
+## If a checkout is unavailable
 
-Run this in a local shell. It downloads a pinned installer to a temporary directory, checks its SHA-256 and runs it. If a download fails, retry from the same pinned source. Stop on a checksum mismatch.
+From the user's project, the following alternative downloads only a pinned source archive, verifies it and uses the same setup entry point. Set `client` to the client doing the work. Use the existing Python 3 runtime on macOS. The launcher selects an available compatible interpreter.
 
 ```sh
-python3 -IB - <<'PY'
-import hashlib, pathlib, subprocess, sys, tempfile, urllib.request
-
-url = "https://raw.githubusercontent.com/zzz1m/rulepair-wiki/8fffa98374fd03cd17b0e54ab352ee09d6204521/install.py"
-expected = "f93b89a0528bb2c1056209463ffdfc67ed17c64af91fa4d68954f218c7e2fc5d"
-with urllib.request.urlopen(url, timeout=30) as response:
-    data = response.read(100000)
+client=codex
+python3 -IB - "$client" <<'PY'
+import hashlib, io, pathlib, subprocess, sys, tempfile, urllib.request, zipfile
+rev = "5be1189b8fcb9e700e02e18b7cae6fdb486ed31f"
+url = f"https://codeload.github.com/zzz1m/rulepair-wiki/zip/{rev}"
+with urllib.request.urlopen(url, timeout=30) as source:
+    data = source.read(2_000_000)
+expected = "d0858087734e5e22e8355e343b25dd4b7ff21934662d99a03c1998d0a6fb4a38"
 if hashlib.sha256(data).hexdigest() != expected:
-    raise SystemExit("Installer checksum mismatch")
-with tempfile.TemporaryDirectory() as tmp:
-    script = pathlib.Path(tmp) / "install.py"
-    script.write_bytes(data)
-    subprocess.run([sys.executable, "-IB", str(script), "--release"], check=True)
+    raise SystemExit("Setup archive changed. Check the repository before proceeding.")
+with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(io.BytesIO(data)) as archive:
+    for name in ("setup.sh", "install.py", "project_setup.py", "starter.py"):
+        (pathlib.Path(tmp) / name).write_bytes(archive.read(f"rulepair-wiki-{rev}/{name}"))
+    subprocess.run(["sh", str(pathlib.Path(tmp) / "setup.sh"), str(pathlib.Path.cwd()),
+                    "--agent", sys.argv[1]], check=True)
 PY
 ```
 
-The installer verifies the published v0.1.0 ZIP, keeps a private copy at `~/.local/share/rulepair-wiki/0.1.0/` for new installs, and registers `rulepair-wiki@rulepair` through each client's plugin commands. It can reuse an existing matching local installation. It checks the marketplace, version, enabled status and installed files. Repeating the request will verify an existing installation. Preserve the source folder.
+The plugin itself is pinned to v0.1.0. Its archive is separately checked by `install.py`. New installations use `~/.local/share/rulepair-wiki/0.1.0/`. Existing matching sources are reused. Keep registered source folders. Repeating a completed setup checks the installation without importing history again.
 
-## Report the result
+## Plugins only
 
-- Report which clients were installed or already present, the verified version, and any failures. A nonzero exit can mean partial success. Respect disabled plugins or a conflicting marketplace. Never remove or replace them to make the check pass.
-- Ask the user to open a fresh session. In Codex, have them review RulePair Wiki's `UserPromptSubmit` and `Stop` in `/hooks` if needed. In Claude Code, restart or reload plugins. Verified installation alone does not prove that hooks have run.
-- Installation leaves project settings unchanged. Offer the next request in the user's language, for example “Show me the RulePair Wiki status for this project.” Leave history import and automatic learning for a separate request. They can send excerpts to the chosen client's model provider and consume quota.
+For a plugins-only request, run `python3 -IB /path/to/rulepair-wiki/install.py --release` from the current main checkout. This leaves project settings unchanged and reads no chat history. Keep disabled installations and different marketplaces intact. Do not install extra runtimes, change global settings or request credentials as part of this guide.

@@ -2,37 +2,41 @@
 
 **Give Codex and Claude Code one project Wiki.** Turn conversations into source-linked Markdown. Keep the old version when a decision changes, and bring the current version into the next chat.
 
-[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Manual setup tour](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Manual CLI tour](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
 
-## Install with one message
+## Send one message
 
-Paste this into **Codex or Claude Code** on your Mac.
+Open **Codex or Claude Code in your project folder** on your Mac and send this.
 
 ```text
-Use Python 3 to read https://raw.githubusercontent.com/zzz1m/rulepair-wiki/refs/heads/main/INSTALL.md and follow it to install and verify RulePair Wiki.
+Install https://github.com/zzz1m/rulepair-wiki for me.
 ```
 
-The [installer](INSTALL.md) detects both CLIs and installs the plugin for whichever ones you have. It checks the version, enabled status and installed files. Repeating the request verifies your existing setup. **Installation leaves project settings unchanged.** It imports no history and starts no background learning.
+The agent installs the available plugins, builds a private Wiki for this project and **turns on automatic learning**. It returns a link to your Wiki. Start a new session after setup and review RulePair Wiki in Codex `/hooks` if prompted.
 
-Use Python 3.10+ on your PATH and a recent Codex or Claude Code CLI. Allow network and installation permissions if prompted. Start a fresh session after installation. In Codex, review RulePair Wiki’s two commands in `/hooks` if needed. Restart Claude Code or reload plugins.
+The first Wiki uses up to eight recent eligible exchanges from the client doing the installation. With no usable chat history, it starts with a local overview of your README and project files. Future conversations can add new decisions and correct old ones.
 
-## Use it in chat
+**Privacy and usage**　Selected excerpts go to the signed-in client's model provider. Both plugins share notes for this folder. Automatic updates can use your quota or incur charges. No extra model download or API key is needed. To stop, ask “Turn off RulePair Wiki for this project and keep my notes.”
 
-Open your project folder and ask the agent what you need. No terminal commands required.
+<details>
+<summary>Setup instructions for the installing agent</summary>
 
-| Goal | What to send |
-| --- | --- |
-| Check the setup | Show me the RulePair Wiki status for this project. |
-| Build the first Wiki | Use this client to turn the last 16 eligible exchanges from this project into a RulePair Wiki and open it. |
-| Keep it current | Enable automatic RulePair Wiki updates for this project. |
-| Stop | Disable RulePair Wiki for this project and keep my existing notes. |
+Standard project installation uses `setup.sh` from the main branch. Save the original project folder, get this repository outside the project, then run `sh /path/to/rulepair-wiki/setup.sh "$project" --agent codex` (or `--agent claude` for Claude Code). Report the verified plugins, local page link, and automatic learning status. Follow [the setup guide](INSTALL.md) for the pinned download alternative, normal client approvals, and requests for plugins only.
 
-Building or updating a Wiki sends selected excerpts to the signed-in client's model provider and **can consume quota or incur charges**. No model download or separate API key is needed. The generated Wiki works offline.
+</details>
+
+## Try it in your next chat
+
+- “What project decisions do we have in RulePair Wiki? Cite the original messages.”
+- “Open my project Wiki.”
+- “Show me whether automatic learning is active and what is waiting to sync.”
 
 ![RulePair Wiki setup guide showing the build command](docs/quickstart.en.png)
 
 <details>
-<summary><strong>Manual installation and CLI reference</strong></summary>
+<summary><strong>Manual controls and plugin-only installation</strong></summary>
+
+For full setup, run `./wiki setup ~/my-project --agent codex` or use `--agent claude` from a checkout of the main branch. The following manual path installs only the plugins and counts eligible turns locally.
 
 Tested on macOS with Codex CLI 0.179.0 and Claude Code 2.1.316. Use Python 3.14+ for compressed histories. The reader currently uses Chinese labels. Article text follows the conversation language.
 
@@ -87,4 +91,4 @@ A first release smoke test replayed real project turns through both installed CL
 - Up to eight turns per extraction request. A possible revision can require a second comparison. Organizing headings uses another call and may recheck pending edits. Recall uses local word matching. It can miss paraphrases, and models can miss or misclassify changes. Always check the original for important decisions.
 - Every atomic batch is saved before continuing. If processing fails, check the client's login, quota and supported flags. Rerun the same import, or use `sync` for a queued turn. Check `status` before relying on a new note.
 - Tested with local CLI plugins. No official marketplace listing, hosted service, dsh integration or continuous monitoring of files. Other machines and folders have separate stores.
-- Run `python3 -IB tests/test_wiki.py` and `python3 -IB tests/test_install.py` for offline regression tests. Contributions should use public or generated fixtures. Please keep personal histories out of issues and patches.
+- Run `python3 -IB tests/test_wiki.py`, `python3 -IB tests/test_install.py` and `python3 -IB tests/test_setup.py` for offline regression tests. Contributions should use public or generated fixtures. Please keep personal histories out of issues and patches.
