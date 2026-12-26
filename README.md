@@ -2,7 +2,7 @@
 
 **Give Codex and Claude Code one project Wiki.** Turn conversations into source-linked Markdown. Keep the old version when a decision changes, and bring the current version into the next chat.
 
-[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Manual CLI tour](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Plugin archive v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [Manual CLI tour](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour-en.html) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
 
 ## Send one message
 
@@ -21,7 +21,7 @@ The first Wiki uses up to eight recent eligible exchanges from the client doing 
 <details>
 <summary>Setup instructions for the installing agent</summary>
 
-Standard project installation uses `setup.sh` from the main branch. Save the original project folder, get this repository outside the project, then run `sh /path/to/rulepair-wiki/setup.sh "$project" --agent codex` (or `--agent claude` for Claude Code). Report the verified plugins, local page link, and automatic learning status. Follow [the setup guide](INSTALL.md) for the pinned download alternative, normal client approvals, and requests for plugins only.
+Standard project installation uses `setup.sh` from the main branch. Save the original project folder, get this repository outside the project, then run `sh /path/to/rulepair-wiki/setup.sh "$project" --agent codex` (or `--agent claude` for Claude Code). If you just cloned this repository inside the user’s project, move only your fresh, unchanged clone to a temporary folder first. Leave pre-existing folders intact. Report the verified plugins, local page link, and automatic learning status. Follow [the setup guide](INSTALL.md) for the pinned download alternative, normal client approvals, and requests for plugins only.
 
 </details>
 

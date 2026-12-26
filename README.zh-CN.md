@@ -2,7 +2,7 @@
 
 **在 Codex 里纠正一次，让 Claude Code 也能查到最新决定。** 两个客户端共用一份可搜索的项目 Wiki。文章附原话、时间和版本，能查到某个要求后来是怎么改的。
 
-[English](README.md) · [下载初版](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [手动安装导览](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour.html) · [隐私与数据](PRIVACY.md)
+[English](README.md) · [插件压缩包 v0.1.0](https://github.com/zzz1m/rulepair-wiki/releases/tag/v0.1.0) · [手动安装导览](https://github.com/zzz1m/rulepair-wiki/releases/download/v0.1.0/RulePair-Wiki-Tour.html) · [隐私与数据](PRIVACY.md)
 
 ## 把这句话发给 Agent
 
@@ -21,7 +21,7 @@ Agent 会安装本机可用的插件，生成当前项目的私有 Wiki，**开�
 <details>
 <summary>供执行安装的 Agent 查看</summary>
 
-先记住用户打开的原项目目录，在项目外获取本仓库的主分支。Codex 执行 `sh /path/to/rulepair-wiki/setup.sh "$project" --agent codex`，Claude Code 将参数改为 `--agent claude`。把插件验证结果、Wiki 本地链接和自动学习状态发给用户。备用下载方式、客户端授权和仅安装插件的方式见[安装说明](INSTALL.md)。
+先记住用户打开的原项目目录，在项目外获取本仓库的主分支。如果本次刚克隆到项目内，先将这份新的、未修改的副本移至临时目录。保留用户已有的目录。Codex 执行 `sh /path/to/rulepair-wiki/setup.sh "$project" --agent codex`，Claude Code 将参数改为 `--agent claude`。把插件验证结果、Wiki 本地链接和自动学习状态发给用户。备用下载方式、客户端授权和仅安装插件的方式见[安装说明](INSTALL.md)。
 
 </details>
 
