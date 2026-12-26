@@ -38,6 +38,27 @@ class ProjectSetupTest(unittest.TestCase):
             setup.project_path(self.project)
         self.assertFalse(self.store.exists())
 
+    def test_temporary_checkout_is_not_indexed_or_modified(self):
+        checkout = self.project / "temporary-archive"
+        for name in (
+            "plugins/rulepair-wiki/plugin.json",
+            ".agents/plugins/marketplace.json",
+        ):
+            marker = checkout / name
+            marker.parent.mkdir(parents=True)
+            marker.write_text("{}")
+        (checkout / ".git").mkdir()
+        (self.project / "src" / ".git").mkdir(parents=True)
+        self.assertEqual(setup.project_path(self.project), self.project)
+        with self.assertRaises(ValueError):
+            setup.project_path(checkout)
+        with patch.object(wiki, "capture", return_value=[]):
+            report = setup.initialize(self.project, "codex")
+        page = Path(report["wiki"]).read_text()
+        self.assertIn("src/", page)
+        self.assertNotIn("temporary-archive", page)
+        self.assertTrue(marker.exists())
+
     def test_select_client(self):
         with patch.dict(os.environ, {"CLAUDECODE": "1"}, clear=True):
             self.assertEqual(setup.select_agent(None, ["codex", "claude"]), "claude")

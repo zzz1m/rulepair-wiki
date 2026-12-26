@@ -6,6 +6,12 @@ import json
 import re
 
 
+def rulepair_checkout(folder):
+    return (folder / "plugins/rulepair-wiki/plugin.json").is_file() and (
+        folder / ".agents/plugins/marketplace.json"
+    ).is_file()
+
+
 def outline(root):
     from history import privacy, sensitive
 
@@ -24,6 +30,8 @@ def outline(root):
         ):
             continue
         if item.is_dir():
+            if rulepair_checkout(item):
+                continue
             names.append(privacy(item.name) + "/")
         elif item.is_file():
             names.append(privacy(item.name))

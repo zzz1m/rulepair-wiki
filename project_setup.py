@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import install
-from starter import write_starter
+from starter import rulepair_checkout, write_starter
 
 ERRORS = (OSError, RuntimeError, ValueError, subprocess.SubprocessError, sqlite3.Error)
 
@@ -31,14 +31,18 @@ def project_path(value):
     if root.is_relative_to(store) or store.is_relative_to(root):
         raise ValueError("Select a project outside the private Wiki store.")
     for folder in (root, *root.parents):
-        if folder == HERE or (folder / "plugins/rulepair-wiki/plugin.json").is_file():
+        if folder == HERE or rulepair_checkout(folder):
             raise ValueError(
                 "Use the original project folder, not the RulePair checkout."
             )
     if not (root / ".git").exists():
         projects = 0
         for child in root.iterdir():
-            if not child.is_symlink() and (child / ".git").exists():
+            if (
+                not child.is_symlink()
+                and (child / ".git").exists()
+                and not rulepair_checkout(child)
+            ):
                 projects += 1
                 if projects >= 2:
                     raise ValueError(
