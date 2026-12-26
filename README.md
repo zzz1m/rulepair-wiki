@@ -12,7 +12,7 @@ Open **Codex or Claude Code in your project folder** on your Mac and send this.
 Install https://github.com/zzz1m/rulepair-wiki for me.
 ```
 
-The agent installs the available plugins, builds a private Wiki for this project and **turns on automatic learning**. It returns a link to your Wiki. Start a new session after setup and review RulePair Wiki in Codex `/hooks` if prompted.
+The agent installs the available plugins, builds a private Wiki for this project and **turns on automatic learning**. It returns a link to your Wiki. Your client may ask you to approve installation, history access or automatic updates. Start a new session after setup and review RulePair Wiki in Codex `/hooks` if prompted.
 
 The first Wiki uses up to eight recent eligible exchanges from the client doing the installation. With no usable chat history, it starts with a local overview of your README and project files. Future conversations can add new decisions and correct old ones.
 

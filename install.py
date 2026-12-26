@@ -196,8 +196,8 @@ def main(argv=None):
         help="Use a verified, persistent copy of the published plugin.",
     )
     args = parser.parse_args(argv)
-    if sys.version_info < (3, 10):
-        parser.error("RulePair Wiki needs Python 3.10 or later on PATH.")
+    if sys.version_info < (3, 9):
+        parser.error("RulePair Wiki setup needs Python 3.9 or later on PATH.")
     hosts = CLIENTS if args.client in ("auto", "both") else (args.client,)
     if args.client == "auto":
         hosts = [h for h in hosts if shutil.which(h)]
